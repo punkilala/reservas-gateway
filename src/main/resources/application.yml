@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: reservas-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+
+            - id: reservas-route
+              uri: lb://RESERVAS-RESERVAS
+              predicates:
+                - Path=/reservas,/reserva
+
+            - id: hoteles-route
+              uri: lb://RESERVAS-HOTELES
+              predicates:
+                - Path=/hoteles
+
+            - id: vuelos-route
+              uri: lb://RESERVAS-VUELOS
+              predicates:
+                - Path=/vuelos/**
+
+
+
+server:
+  port: 8003
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
